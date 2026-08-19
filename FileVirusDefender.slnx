@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FileVirusDefender.Client/filevirusdefender.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="FileVirusDefender/FileVirusDefender.csproj" />
+</Solution>
