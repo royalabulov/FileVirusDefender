@@ -106,7 +106,5 @@ GitHub Actions runs them on every pull request and on every push to `master`, an
 ## Known limitations
 
 - ClamAV only checks files up to 25 MB, the default limit of nClam.
-- A missing or wrong VirusTotal key is reported as "hash not found".
 - Each file is read fully into memory.
 - The API has no authentication and accepts requests from any origin, so it is meant for local use.
-- The dashboard does not show the file type yet, although the API returns it.
