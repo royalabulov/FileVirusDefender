@@ -117,7 +117,7 @@ function Dashboard() {
                     <p className="text-base font-medium text-gray-200 group-hover:text-white">
                         {file ? file.name : 'Skan etmək üçün faylı bura atın və ya seçin'}
                     </p>
-                    <p className="text-xs text-gray-500 mt-2">Bütün formatlar dəstəklənir (Maks: 100MB)</p>
+                    <p className="text-xs text-gray-500 mt-2">Bütün formatlar dəstəklənir (ClamAV 25 MB-a qədər yoxlayır)</p>
                 </label>
 
                 {file && !loading && (
@@ -145,7 +145,7 @@ function Dashboard() {
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold text-white max-w-md truncate">{scanResult.fileName}</h3>
-                                <p className="text-xs text-gray-400 mt-1 truncate max-w-xs md:max-w-md">Format: {scanResult.format || 'Bilinmir'}</p>
+                                <p className="text-xs text-gray-400 mt-1 truncate max-w-xs md:max-w-md">Format: {scanResult.mimeType || 'Bilinmir'}</p>
                             </div>
                         </div>
                         <div className={`px-4 py-2 rounded-xl text-xs font-black tracking-widest border border-current self-start md:self-auto ${badge.textClr}`}>
@@ -183,13 +183,13 @@ function Dashboard() {
                                 </div>
                                 <div className="flex justify-between py-1 border-b border-white/5">
                                     <span>VirusTotal Cloud (70+ Antivirus):</span>
-                                    <span className={scanResult.virusTotalResult?.includes('🚨') ? 'text-red-400 font-bold' : 'text-emerald-400'}>
+                                    <span className={scanResult.virusTotalResult?.includes('🚨') ? 'text-red-400 font-bold' : scanResult.virusTotalResult?.startsWith('Təmiz') ? 'text-emerald-400' : 'text-gray-400'}>
                                         {scanResult.virusTotalResult || 'Aktiv deyil'}
                                     </span>
                                 </div>
                                 <div className="flex justify-between py-1">
-                                    <span>Magic Bytes / MIME Type:</span>
-                                    <span className="text-blue-400 font-mono">{scanResult.magicBytes || 'Yoxdur'}</span>
+                                    <span>Magic Bytes:</span>
+                                    <span className="text-blue-400 font-mono">{scanResult.magicBytesStatus || 'Yoxdur'}</span>
                                 </div>
                             </div>
                         )}

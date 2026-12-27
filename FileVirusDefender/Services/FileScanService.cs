@@ -1,6 +1,7 @@
 ﻿using FileVirusDefender.Models;
 using MimeMapping;
 using nClam;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
@@ -173,7 +174,12 @@ namespace FileVirusDefender.Services
                     return EngineVerdict.Clean;
                 }
 
-                result.VirusTotalResult = "Bu faylın hash-i bazada tapılmadı (Yeni və ya təmiz fayl)";
+                result.VirusTotalResult = response.StatusCode switch
+                {
+                    HttpStatusCode.NotFound => "Bu faylın hash-i bazada tapılmadı (Yeni və ya təmiz fayl)",
+                    HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => "VirusTotal API açarı yanlışdır və ya aktiv deyil",
+                    _ => $"VirusTotal cavab vermədi (HTTP {(int)response.StatusCode})"
+                };
                 return EngineVerdict.NotScanned;
             }
             catch
