@@ -4,4 +4,5 @@
     <Deploy />
   </Project>
   <Project Path="FileVirusDefender/FileVirusDefender.csproj" />
+  <Project Path="FileVirusDefender.Tests/FileVirusDefender.Tests.csproj" />
 </Solution>
